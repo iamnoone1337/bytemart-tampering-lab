@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ByteMart Secure Checkout: Payment</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="checkout-bar">
+    <div class="inner">
+      <a class="logo" href="/">Byte<span>Mart</span></a>
+      <span class="lock">🔒 ByteMart Secure Checkout</span>
+    </div>
+  </header>
+
+  <div class="steps">
+    <div class="s done"><span class="dot">✓</span>Cart</div><div class="bar"></div>
+    <div class="s done"><span class="dot">✓</span>Order placed</div><div class="bar"></div>
+    <div class="s now"><span class="dot">3</span>Payment</div><div class="bar"></div>
+    <div class="s"><span class="dot">4</span>Confirmation</div>
+  </div>
+
+  <main class="pay">
+    <section class="panel">
+      <h2>Pay with card</h2>
+      <div class="methods"><span class="on">💳 Card</span><span>UPI</span><span>Net banking</span></div>
+      <div class="demo-note">⚠ Demo payment for a security class: no real card is charged. Don't enter real card details.</div>
+      <!-- The card form is never submitted: no card data leaves the browser. -->
+      <form id="cardForm" autocomplete="off" onsubmit="return false">
+        <div class="field"><label for="cardNumber">Card number</label><input id="cardNumber" value="4111 1111 1111 1111" readonly></div>
+        <div class="row2">
+          <div class="field"><label for="expiry">Expiry</label><input id="expiry" value="12/30" readonly></div>
+          <div class="field"><label for="cvv">CVV</label><input id="cvv" value="123" readonly></div>
+        </div>
+        <div class="field"><label for="holder">Name on card</label><input id="holder" value="Test Student" readonly></div>
+      </form>
+      <button class="btn block" id="payBtn" disabled>Loading...</button>
+      <div id="error"></div>
+      <p class="secure-note">🔒 Payments are encrypted · ByteMart never stores your card</p>
+    </section>
+
+    <aside class="panel">
+      <h2>Order summary</h2>
+      <div class="kv"><span>Order</span><span id="orderId">-</span></div>
+      <div class="items" id="items"></div>
+      <div class="totals" id="totals"></div>
+      <div class="payable"><span>Amount payable</span><b id="payable">-</b></div>
+    </aside>
+  </main>
+
+  <script src="common.js"></script>
+  <script src="payment.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+:root {
+  --bg: #f4f6f9; --card: #ffffff; --text: #1d2433; --muted: #6b7486; --line: #e3e7ee;
+  --brand: #4f46e5; --brand-dark: #3730a3; --green: #16a34a; --red: #dc2626; --amber: #d97706;
+  --radius: 12px; --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 2px 8px rgba(16, 24, 40, .06);
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Calibri, Arial, sans-serif; background: var(--bg); color: var(--text); }
+a { color: var(--brand); }
+button { font-family: inherit; }
+
+/* ---------- header ---------- */
+.topbar { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
+.topbar .inner { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; gap: 24px; padding: 14px 24px; }
+.logo { font-size: 24px; font-weight: 800; color: var(--text); text-decoration: none; letter-spacing: -.5px; }
+.logo span { color: var(--brand); }
+.search { flex: 1; display: flex; }
+.search input { flex: 1; border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 10px 18px; font-size: 15px; }
+.cart-pill { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--text); }
+.badge { background: var(--brand); color: #fff; border-radius: 999px; font-size: 12px; padding: 2px 8px; }
+.lab { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); border-left: 1px solid var(--line); padding-left: 18px; }
+.lab button { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 4px 10px; font-size: 12px; cursor: pointer; color: var(--muted); }
+.lab button.on.vuln { background: var(--red); border-color: var(--red); color: #fff; }
+.lab button.on.secure { background: var(--green); border-color: var(--green); color: #fff; }
+
+/* ---------- layout ---------- */
+.page { max-width: 1240px; margin: 0 auto; padding: 24px; }
+.shop { display: grid; grid-template-columns: 1fr 380px; gap: 24px; align-items: start; }
+.hero { background: linear-gradient(120deg, #4f46e5, #7c3aed); color: #fff; border-radius: var(--radius); padding: 22px 26px; margin-bottom: 20px; }
+.hero h1 { margin: 0 0 4px; font-size: 24px; }
+.hero p { margin: 0; opacity: .9; }
+h2 { font-size: 18px; margin: 0 0 14px; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; }
+
+/* ---------- products ---------- */
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.product { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; }
+.product .img { background: #eef0fb; font-size: 64px; text-align: center; padding: 26px 0; }
+.product .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.product h3 { margin: 0; font-size: 17px; }
+.stars { color: #f59e0b; font-size: 13px; }
+.stars span { color: var(--muted); margin-left: 4px; }
+.price { font-size: 22px; font-weight: 700; }
+.price small { font-size: 13px; color: var(--muted); font-weight: 400; text-decoration: line-through; margin-left: 6px; }
+.delivery { font-size: 13px; color: var(--green); }
+.product form { display: flex; gap: 8px; margin-top: auto; padding-top: 8px; }
+.qty { width: 64px; border: 1px solid var(--line); border-radius: 8px; padding: 8px; font-size: 15px; }
+
+/* ---------- buttons ---------- */
+.btn { background: var(--brand); color: #fff; border: 0; border-radius: 8px; padding: 10px 16px; font-weight: 600; font-size: 15px; cursor: pointer; }
+.btn:hover { background: var(--brand-dark); }
+.btn.block { width: 100%; padding: 14px; font-size: 16px; }
+.btn.ghost { background: transparent; color: var(--brand); border: 1px solid var(--line); }
+.btn:disabled { opacity: .6; cursor: default; }
+.btn.add { flex: 1; }
+
+/* ---------- cart ---------- */
+.cart { position: sticky; top: 86px; }
+.cart-item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+.cart-item .e { font-size: 26px; }
+.cart-item .n { flex: 1; font-size: 14px; }
+.cart-item .n small { display: block; color: var(--muted); }
+.cart-item .x { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 18px; }
+.empty { color: var(--muted); font-size: 14px; padding: 8px 0 14px; }
+.coupon { display: flex; gap: 8px; margin: 14px 0; }
+.coupon input { flex: 1; border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; font-size: 14px; }
+.applied { font-size: 13px; color: var(--green); margin: -6px 0 10px; }
+.totals div { display: flex; justify-content: space-between; padding: 4px 0; font-size: 14px; }
+.totals .grand { font-size: 18px; font-weight: 700; border-top: 1px solid var(--line); margin-top: 6px; padding-top: 10px; }
+.totals .disc { color: var(--green); }
+.error { background: #fef2f2; border: 1px solid #fecaca; color: var(--red); border-radius: 8px; padding: 10px 12px; font-size: 14px; margin-top: 12px; }
+.secure-note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 10px; }
+
+/* ---------- checkout / payment ---------- */
+.checkout-bar { background: var(--card); border-bottom: 1px solid var(--line); }
+.checkout-bar .inner { max-width: 1000px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; }
+.lock { font-size: 14px; color: var(--green); font-weight: 600; }
+.steps { max-width: 1000px; margin: 22px auto 0; padding: 0 24px; display: flex; gap: 10px; align-items: center; font-size: 14px; color: var(--muted); }
+.steps .s { display: flex; align-items: center; gap: 8px; }
+.steps .dot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--card); }
+.steps .done .dot { background: var(--green); border-color: var(--green); color: #fff; }
+.steps .now { color: var(--text); font-weight: 600; }
+.steps .now .dot { border-color: var(--brand); color: var(--brand); }
+.steps .done.now .dot { border-color: var(--green); color: #fff; }
+.steps .bar { flex: 0 0 40px; height: 2px; background: var(--line); }
+.pay { max-width: 1000px; margin: 0 auto; padding: 22px 24px; display: grid; grid-template-columns: 1fr 380px; gap: 24px; align-items: start; }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.field label { font-size: 13px; color: var(--muted); font-weight: 600; }
+.field input { border: 1px solid var(--line); border-radius: 8px; padding: 12px; font-size: 16px; letter-spacing: .5px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.methods { display: flex; gap: 8px; margin-bottom: 18px; }
+.methods span { border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; font-size: 14px; color: var(--muted); }
+.methods span.on { border-color: var(--brand); color: var(--brand); font-weight: 600; background: #eef0fb; }
+.demo-note { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; border-radius: 8px; padding: 10px 12px; font-size: 13px; margin-bottom: 16px; }
+.payable { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); margin-top: 8px; padding-top: 12px; }
+.payable b { font-size: 26px; }
+.spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(255,255,255,.5); border-top-color: #fff; border-radius: 50%; animation: spin .8s linear infinite; vertical-align: -3px; margin-right: 8px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- success ---------- */
+.done-wrap { max-width: 640px; margin: 18px auto; padding: 0 24px; }
+.tick { width: 60px; height: 60px; border-radius: 50%; background: var(--green); color: #fff; font-size: 34px; display: grid; place-items: center; margin: 0 auto 10px; }
+.done-wrap h1 { text-align: center; margin: 0 0 4px; }
+.done-wrap .sub { text-align: center; color: var(--muted); margin: 0 0 12px; }
+.paid { text-align: center; padding: 10px 0 14px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+.paid small { color: var(--muted); display: block; margin-bottom: 4px; }
+.paid b { font-size: 38px; }
+.kv { display: flex; justify-content: space-between; padding: 5px 0; font-size: 14px; }
+.kv span:first-child { color: var(--muted); }
+.items { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 12px; }

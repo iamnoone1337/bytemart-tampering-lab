@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ByteMart: Order confirmed</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="checkout-bar">
+    <div class="inner">
+      <a class="logo" href="/">Byte<span>Mart</span></a>
+      <span class="lock">🔒 ByteMart Secure Checkout</span>
+    </div>
+  </header>
+
+  <div class="steps">
+    <div class="s done"><span class="dot">✓</span>Cart</div><div class="bar"></div>
+    <div class="s done"><span class="dot">✓</span>Order placed</div><div class="bar"></div>
+    <div class="s done"><span class="dot">✓</span>Payment</div><div class="bar"></div>
+    <div class="s done now"><span class="dot">✓</span>Confirmation</div>
+  </div>
+
+  <main class="done-wrap">
+    <div class="panel" id="card">
+      <div class="tick">✓</div>
+      <h1>Payment successful</h1>
+      <p class="sub">Thank you for shopping with ByteMart! Your order is confirmed.</p>
+      <div class="paid"><small>Amount paid</small><b id="amount">-</b></div>
+      <div class="kv"><span>Order ID</span><span id="orderId">-</span></div>
+      <div class="kv"><span>Transaction ID</span><span id="txnId">-</span></div>
+      <div class="kv"><span>Paid on</span><span id="paidAt">-</span></div>
+      <div class="kv"><span>Payment method</span><span>Card ending 1111</span></div>
+      <div class="kv"><span>Delivery</span><span>Arriving in 3-5 days</span></div>
+      <div class="items" id="items"></div>
+      <button class="btn block" id="continue" style="margin-top:18px">Continue shopping</button>
+      <div id="error"></div>
+    </div>
+  </main>
+
+  <script src="common.js"></script>
+  <script src="success.js"></script>
+</body>
+</html>

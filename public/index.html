@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ByteMart: Electronics & Accessories</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="inner">
+      <a class="logo" href="/">Byte<span>Mart</span></a>
+      <div class="search"><input id="search" placeholder="Search laptops, headphones, cables..."></div>
+      <div class="cart-pill">🛒 Cart <span class="badge" id="badge">0</span></div>
+      <div class="lab" title="Training switch for the live demo">
+        Lab mode
+        <button id="btnVuln" class="vuln">Vulnerable</button>
+        <button id="btnSecure" class="secure">Secure</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="shop">
+      <section>
+        <div class="hero">
+          <h1>Year-end tech sale</h1>
+          <p>Students get 10% off with code <b>STUDENT10</b>. Free returns within 7 days.</p>
+        </div>
+        <h2>Popular right now</h2>
+        <div class="grid" id="products"></div>
+      </section>
+
+      <aside class="cart panel">
+        <h2>Your cart</h2>
+        <div id="cart"></div>
+        <div class="coupon">
+          <input id="coupon" placeholder="Coupon code">
+          <button class="btn ghost" id="applyCoupon">Apply</button>
+        </div>
+        <div id="couponNote"></div>
+        <div class="totals" id="totals"></div>
+        <button class="btn block" id="placeOrder" style="margin-top:14px">Place order</button>
+        <div id="error"></div>
+        <p class="secure-note">🔒 Secure checkout · Free returns · 1-year warranty</p>
+        <p class="secure-note"><a href="#" id="reset">Reset demo (cart, coupons, orders)</a></p>
+      </aside>
+    </div>
+  </main>
+
+  <script src="common.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
